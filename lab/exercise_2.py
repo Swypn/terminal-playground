@@ -1,0 +1,22 @@
+name = " aNna kaRlSsOn"
+print(name)
+name = name.strip()
+name = name.title()
+name = name.replace(" ", "-")
+print(name)
+print("-------")
+tuple_list = ("SSH Login", "Port Scan", "File Upload", "SQL Injection", "Privilege", "Escalation", "Data Exfiltration")
+print(tuple_list[:3])
+print(tuple_list[5:])
+print(tuple_list[::2])
+print("-------")
+lista = ["payload.exe", "note.txt", "malware.zip", "readme.md"]
+print(lista)
+lista.append("keylogger.py")
+print(lista)
+lista.remove("readme.md")
+print(lista)
+lista.insert(1, "hashdump.log")
+print(lista)
+print("-------")
+
