@@ -1,4 +1,4 @@
-### Terminal Arcade
+### Terminal Playground
 
 A collection of small terminal-based projects written in Python.
 
