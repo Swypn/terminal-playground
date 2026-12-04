@@ -1,3 +1,4 @@
+incident_list = []
 def print_multiplikationtabell(number, maxvärde):
     count = 0
     tabell = []
@@ -29,11 +30,28 @@ def division(a,b):
     result = a/b
     return result
 
+def add_incident(a):
+    incident_list.append(a)
+
+def remove_incident(a):
+    incident_list.remove(a)
+
+def show_incident_list():
+    print("incident list:")
+    for i in incident_list:
+        print(f"- {i}")
+
+def create_incident_text_file(a):
+    with open(f"{a}", "w") as file:    
+        for i in incident_list:
+            file.write(f"- {i} \n")
+
 while True:
     print("-------")
     print(f"1. (print a multiplikationtabell)")
     print(f"2. (mini-räknare)")
-    print(f"3. (quit)")
+    print(f"3. (indicent hanterare)")
+    print(f"4. (quit)")
     val = int(input("skriv ett number: "))
     if val == 1:
         print("Skapa en multiplikationtabell med number och maxvärdet av tabellen")
@@ -69,9 +87,36 @@ while True:
             else:
                 print("ge korrekt operator")
     elif val == 3:
+        while True:
+            print("--------")
+            print("incident hanterare lista")
+            print("1. (lägg till incident från lista)")
+            print("2. (ta bort incident från lista))")
+            print("3. (visa lista)")
+            print("4. (spara listan i en textfil)")
+            print("5. (quit)")
+            val = int(input("skriv number här: "))
+            if val == 1:
+                name = input("skriv ner incident som du vill lägga till här: ")
+                add_incident(name)
+            elif val == 2:
+                name = input("skriv ner incident som du vill ta bort här: ")
+                remove_incident(name)
+            elif val == 3:
+                show_incident_list()
+            elif val == 4:
+                name = input("skriv ner textfilens namn här: ")
+                create_incident_text_file(name)
+            elif val == 5:
+                print("quiting from incident hanteraren.")
+                break
+            else:
+                print("write a number")
+    elif val == 4:
         print("quiting from this process")
         print("have a great day!")
         break
     else: 
         print("Need to write a number")
+
 
